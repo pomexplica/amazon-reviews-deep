@@ -76,15 +76,15 @@ Filters on the other sites are applied by the Actor to the reviews shown.
 
 ```json
 {
-  "reviewId": "R3SX9AXZ46WAUI",
+  "reviewId": "R0EXAMPLE00001",
   "position": 1,
   "rating": 5,
   "title": "Música e vida .",
-  "text": "Minha alexa maravilhosa também é aqui da amazom ...ganhei da minha filha e uso muitooooo amo .",
+  "text": "Minha alexa maravilhosa também é aqui da amazom ...uso todo dia, recomendo.",
   "date": "2026-11-23",
   "country": "BR",
-  "author": "Aguinaldo Bernardo Da Silva",
-  "authorProfileUrl": "https://www.amazon.com.br/gp/profile/amzn1.account.AF7B6XQ4QIEM6ASYVC6RBU6I2L2Q",
+  "author": "Cliente Exemplo",
+  "authorProfileUrl": "https://www.amazon.com.br/gp/profile/amzn1.account.EXAMPLE0000000000000000000",
   "verifiedPurchase": true,
   "isAmazonVine": false,
   "helpfulVotes": 0,
@@ -92,7 +92,7 @@ Filters on the other sites are applied by the Actor to the reviews shown.
   "variantAsin": "B09B8XVSDP",
   "images": [],
   "videos": [],
-  "reviewUrl": "https://www.amazon.com.br/gp/customer-reviews/R3SX9AXZ46WAUI",
+  "reviewUrl": "https://www.amazon.com.br/gp/customer-reviews/R0EXAMPLE00001",
   "asin": "B09B8XVSDP",
   "marketplace": "br",
   "productTitle": "Echo Dot Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Branca, com Acesso Antecipado à Alexa+",
