@@ -131,7 +131,7 @@ Product, summary and error rows are free. No start fee. Set a maximum cost per r
 
 **What if Amazon limits the full list?** The Actor then returns the reviews on the product page, marked `"source": "product_page"`, and says so in the run status.
 
-**Is it legal?** The Actor reads reviews that Amazon publishes for its customers. You are responsible for how you use the data.
+**Is it legal?** Web scraping is legal if you are extracting publicly available data. The Actor reads reviews that Amazon publishes for its customers. You are responsible for how you use the data.
 
 ## Call it by API
 
