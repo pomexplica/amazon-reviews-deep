@@ -1,16 +1,16 @@
-# Amazon Reviews Scraper - Full Text, 22 Sites, AI Summary
+# Amazon Reviews Scraper - Full List on .com.br, 22 Sites
 
-Amazon reviews with full text from 22 Amazon sites: rating, title, text, date, country, language, author, verified, helpful votes, variant, photos. Amazon.com.br: up to 1,000 per product with all filters. Free product row with Amazon's AI summary and aspects. By ASIN or URL.
+Amazon.com.br: the full review list, up to 1,000 per product, with all of Amazon's filters. Plus reviews with full text from 22 Amazon sites: rating, date, country, verified, helpful votes, variant, photos. Free product row with the AI summary. By ASIN or URL.
 
 **[Run it on Apify](https://apify.com/pomlabs/amazon-reviews-deep?utm_source=github&utm_medium=readme&utm_campaign=amazon-reviews-deep)**: no install, free credit on a new Apify account.
 
-Get **Amazon customer reviews with the full text** as clean JSON from **22 Amazon sites**: star rating, title, text, date, reviewer country and language, author, verified purchase, Vine, helpful votes, variant, photos and videos. Add the product details and **Amazon's AI "Customers say" summary with every aspect** (how many customers mention it, positive and negative) in a free row.
+Get the **full Amazon.com.br review list, with all of Amazon's filters**, and **Amazon customer reviews with the full text** from **22 Amazon sites** as clean JSON: star rating, title, text, date, reviewer country and language, author, verified purchase, Vine, helpful votes, variant, photos and videos. Add the product details and **Amazon's AI "Customers say" summary with every aspect** (how many customers mention it, positive and negative) in one product row, charged like one review.
 
-Since 2025 Amazon shows only a few featured reviews to visitors who are not signed in, and most review scrapers stop there. **On Amazon.com.br (Brazil) this Actor reads the full review list**, with all of Amazon's own filters: stars (or positive/critical), keywords, verified purchases, reviews with media, this variant only and a date range. Other sites return the reviews Amazon shows on the product page.
+Since 2025 Amazon shows only a few featured reviews to visitors who are not signed in, and most review scrapers stop there. **On Amazon.com.br this Actor reads the full review list**, with all of Amazon's own filters: stars (or positive/critical), keywords, verified purchases, reviews with media, this variant only and a date range. Other sites return the reviews Amazon shows on the product page.
 
-**You pay only for reviews delivered.** Product rows, summary rows, wrong ASINs, products without reviews and blocked requests are free.
+**You pay for what is read and delivered:** each review, and the product row when you ask for it (charged like one review). Summary rows, wrong ASINs, products without reviews and blocked requests are free.
 
-## What you get
+## What data can you get from Amazon reviews?
 
 For each review:
 - `rating` (1 to 5), `title`, `text` (line breaks kept), `position`
@@ -29,11 +29,15 @@ Free rows:
 
 | Site | What you get |
 |---|---|
-| Amazon.com.br (Brazil) | Full review list: up to 100 per filter, every filter below, up to 1000 per product combining star ratings and both sort orders |
+| Amazon.com.br | Full review list: up to 100 per filter, every filter below, up to 1000 per product combining star ratings and both sort orders |
 | Amazon.com (US) | The 8 reviews Amazon shows, plus the AI summary and aspects |
 | UK, Germany, France, Italy, Spain, Canada, Mexico, India, Japan, Australia, Netherlands, Sweden, Poland, Belgium, Singapore, UAE, Saudi Arabia, Turkey, Egypt, Ireland | The 5 to 13 reviews on the product page (local and from other countries), plus the AI summary where Amazon has it |
 
 Filters on the other sites are applied by the Actor to the reviews shown.
+
+**Asked for more than a site shows?** The run status and the free summary row say how many reviews that site showed for the product, so you know the list ends there and not in your settings.
+
+**Your own session (optional):** pass `amazonCookies` (cookies of your signed-in session on that Amazon site) and the review list is read as your account sees it, with pages and filters. What comes back is what Amazon shows your account. The cookies are used for that run only and are never stored or logged.
 
 ## Use cases
 
@@ -60,6 +64,7 @@ Filters on the other sites are applied by the Actor to the reviews shown.
 | `includeSummary` | boolean | Free summary row (default on) |
 | `includeReviewerData` | boolean | Reviewer name and profile (default on) |
 | `deduplicateReviews` | boolean | Same review under several ASINs only once (default on) |
+| `amazonCookies` | string (secret) | Optional: your own Amazon session cookies, to read the list as your account sees it |
 
 ```json
 {
@@ -115,23 +120,48 @@ A line that is not charged:
 {"input": "B000000000", "status": "not_found", "error": "Product not found on this Amazon site", "asin": "B000000000", "marketplace": "br"}
 ```
 
-## Pricing
+## How much will it cost to scrape Amazon reviews?
+
+You pay per review delivered. **1,000 reviews cost $1.00 on the Free plan and $0.70 on Gold and up.** For example, 100 reviews of 5 products (500 reviews) cost $0.50 on the Free plan. No start fee.
 
 | Event | Free plan | Bronze | Silver | Gold and up |
 |---|---|---|---|---|
-| Review delivered | $0.0015 | $0.0012 | $0.0011 | $0.001 |
+| Review delivered | $0.001 | $0.0009 | $0.0008 | $0.0007 |
 
-Product, summary and error rows are free. No start fee. Set a maximum cost per run, or use `maxReviewsPerProduct`, and the Actor stops cleanly.
+The product row (when you ask for it, or with `maxReviewsPerProduct: 0`) is charged like one review. Summary and error rows are free. Set a maximum cost per run, or use `maxReviewsPerProduct`, and the Actor stops cleanly.
+
+## How many results can you scrape?
+
+On Amazon.com.br, up to 100 reviews per filter and up to 1000 per product by combining star ratings and both sort orders. On the other sites, the reviews Amazon shows for the product: 8 on Amazon.com, 5 to 13 elsewhere.
+
+## How do you use it?
+
+Paste ASINs or product links into `products`, choose the site and the number of reviews, set the filters you want and run. Download the dataset as JSON, CSV, Excel, XML or HTML, or read it through the API.
 
 ## FAQ
 
-**Do I need an Amazon account or cookies?** No. Just paste the ASINs or links.
+**Do I need an Amazon account or cookies?** No. Just paste the ASINs or links. `amazonCookies` is optional, for reading with your own session.
 
-**Why only a few reviews outside Brazil?** That is what Amazon shows today without signing in; Amazon.com shows 8 even to signed-in accounts. Amazon Brazil still lists the full review history.
+**Why only a few reviews outside Amazon.com.br?** Amazon limits the review list on most of its sites to a few featured reviews; Amazon.com showed 8 when we checked. Amazon.com.br still lists the full review history.
 
 **What if Amazon limits the full list?** The Actor then returns the reviews on the product page, marked `"source": "product_page"`, and says so in the run status.
 
 **Is it legal?** Web scraping is legal if you are extracting publicly available data. The Actor reads reviews that Amazon publishes for its customers. You are responsible for how you use the data.
+
+## More Trawlyard Actors
+
+Other Actors from Trawlyard for the same kind of job:
+
+- [Trustpilot Reviews Scraper](https://apify.com/pomlabs/trustpilot-reviews-scraper)
+- [Glassdoor Scraper](https://apify.com/pomlabs/glassdoor-reviews-scraper)
+- [AI Brand Visibility Tracker](https://apify.com/pomlabs/ai-brand-visibility)
+- [AliExpress Scraper](https://apify.com/pomlabs/aliexpress-scraper)
+- [eBay Sold Listings Scraper](https://apify.com/pomlabs/ebay-sold-listings)
+<!-- /mais-robos -->
+
+## Support, feedback and requests
+
+Questions, bug reports, complaints, feature requests, or an idea for a new tool? Email us at **support@trawlyard.com**, in any language. We read our inbox every day and answer every message. Suggestions and feedback of every kind are welcome: tell us what you need and we will look into it.
 
 ## Call it by API
 
@@ -157,10 +187,6 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 ```bash
 claude mcp add amazon-reviews-deep "https://mcp.apify.com?tools=pomlabs/amazon-reviews-deep" -t http
 ```
-
-## Support, feedback and requests
-
-Questions, bug reports, complaints, feature requests, or an idea for a new tool? Email us at **support@trawlyard.com**, in any language. We read our inbox every day and answer every message. Suggestions and feedback of every kind are welcome: tell us what you need and we will look into it.
 
 ## More Actors by Trawlyard
 
